@@ -35,6 +35,10 @@ LOCAL_SHARED_LIBRARIES := \
     libutils \
     pixel-power-ext-V1-ndk
 
+LOCAL_STATIC_LIBRARIES := \
+    libaconfig_storage_read_api_cc \
+    powerhal_flags-aconfig-cc
+
 LOCAL_SRC_FILES := \
     service.cpp \
     InteractionHandler.cpp \

@@ -49,6 +49,10 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/lenovo/sdm710
 TARGET_KERNEL_VERSION := 4.9
+# Keep legacy 4.9 kernel builds on a conservative Clang/binutils combo.
+# Newer defaults (clang 21 + LLVM binutils) can produce non-booting images on some 4.9 trees.
+TARGET_KERNEL_CLANG_VERSION := r547379
+TARGET_KERNEL_LLVM_BINUTILS := false
 
 # Audio
 TARGET_PROVIDES_AUDIO_EXTNS := true

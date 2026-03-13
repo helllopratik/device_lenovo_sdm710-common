@@ -323,7 +323,8 @@ PRODUCT_PACKAGES += \
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
+# Keep retrofit flag disabled for this non-A/B package flow. Enabling it
+# forces A/B dynamic partition sizing rules and fails super size checks here.
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/partitions/flash_super_dummy.sh:install/bin/flash_super_dummy.sh
